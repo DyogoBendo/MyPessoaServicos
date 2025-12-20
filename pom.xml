@@ -36,6 +36,13 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/libs/MyPessoaBO-1.0-SNAPSHOT.jar</systemPath>
         </dependency>
+        <dependency>
+            <groupId>unioeste.geral.endereco</groupId>
+            <artifactId>infra</artifactId>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/MyInfraAPI-1.0-SNAPSHOT.jar</systemPath>
+        </dependency>
 
     </dependencies>
 

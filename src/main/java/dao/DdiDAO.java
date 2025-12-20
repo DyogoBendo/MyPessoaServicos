@@ -1,11 +1,14 @@
 package dao;
 
+import unioeste.geral.pessoa.bo.DDD;
 import unioeste.geral.pessoa.bo.DDI;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DdiDAO {
     private final Connection conexao;
@@ -34,5 +37,20 @@ public class DdiDAO {
             throw new Exception("Erro ao obter DDI com o id " + id + ": " + e.getMessage());
         }
         return ddi;
+    }
+
+    public List<DDI> obterDDIs() throws Exception {
+        String sql = "SELECT * FROM ddd";
+        List<DDI> ddis = new ArrayList<>();
+        try (PreparedStatement pstmt = conexao.prepareStatement(sql)) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    ddis.add(criarDDI(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new Exception("Erro ao obter DDIs: "+ e.getMessage());
+        }
+        return ddis;
     }
 }
