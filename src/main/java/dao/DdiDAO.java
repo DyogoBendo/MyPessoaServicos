@@ -40,7 +40,7 @@ public class DdiDAO {
     }
 
     public List<DDI> obterDDIs() throws Exception {
-        String sql = "SELECT * FROM ddd";
+        String sql = "SELECT * FROM ddi";
         List<DDI> ddis = new ArrayList<>();
         try (PreparedStatement pstmt = conexao.prepareStatement(sql)) {
             try (ResultSet rs = pstmt.executeQuery()) {
